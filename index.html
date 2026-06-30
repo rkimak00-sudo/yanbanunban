@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architect 02 - Ultimate Gate</title>
+    <style>
+        :root {
+            --wa-green: #25D366;
+            --dark-bg: #0c1317;
+            --card-bg: #111b21;
+            --text-main: #e9edef;
+            --text-sub: #8696a0;
+            --border: #222e35;
+            --terminal-green: #00ff00;
+            --vip-gold: #ffd700;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-image: url('1000567288.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Login Page */
+        #login-page {
+            background: rgba(20, 20, 20, 0.85);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            max-width: 400px;
+            z-index: 5;
+            text-align: center;
+            display: block;
+        }
+
+        .header-text {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.4);
+            padding-bottom: 12px;
+            color: var(--terminal-green);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-family: 'Consolas', 'Courier New', monospace;
+            display: block;
+            font-size: 11px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            color: var(--terminal-green);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--terminal-green);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--terminal-green);
+            border-radius: 6px;
+            color: var(--terminal-green);
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: var(--terminal-green);
+            color: #000;
+        }
+
+        /* Main Workspace App */
+        #main-container {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            z-index: 5;
+            color: var(--text-main);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: #202c33;
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--wa-green);
+            color: #000;
+            border-color: var(--wa-green);
+        }
+
+        .tab-btn.vip {
+            border-color: var(--vip-gold);
+            color: var(--vip-gold);
+        }
+
+        .tab-btn.vip.active {
+            background-color: var(--vip-gold);
+            color: #000;
+        }
+
+        /* Gaya Tombol Hubungi Owner Baru */
+        .btn-contact-owner {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 10px;
+            background: #2a3942;
+            color: #fff;
+            border: 1px dashed var(--wa-green);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-contact-owner:hover {
+            background: rgba(37, 211, 102, 0.1);
+            color: var(--wa-green);
+            border-style: solid;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        input[type="text"], input[type="password"], select {
+            width: 100%;
+            background-color: #2a3942;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-wa { background-color: var(--wa-green); color: #000; }
+        .btn-vip { background-color: var(--vip-gold); color: #000; }
+        .btn-owner { background-color: #00ff00; color: #000; }
+
+        /* List Styling for Resellers */
+        .data-list {
+            background: #182229;
+            padding: 10px;
+            border-radius: 6px;
+            max-height: 120px;
+            overflow-y: auto;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .data-item {
+            padding: 6px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page">
+        <div class="header-text">Architect 02 Terminal</div>
+        <form onsubmit="validateLogin(event)">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" autocomplete="off" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn-submit">Execute Access</button>
+        </form>
+        <div id="status-panel"></div>
+    </div>
+
+    <div id="main-container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('unban-tab', this)">Unban Menu</button>
+            <button class="tab-btn vip" onclick="switchTab('ban-tab', this)">Report VIP</button>
+            <button class="tab-btn" onclick="switchTab('owner-tab', this)">Owner Panel</button>
+        </div>
+
+        <a href="https://wa.me/6285768314812" target="_blank" class="btn-contact-owner">
+            💬 Butuh Bantuan? Hubungi Owner Resmi
+        </a>
+
+        <div id="unban-tab" class="tab-content active">
+            <h1 style="color: var(--wa-green);">Banding Akun WhatsApp</h1>
+            <p class="description" style="color: var(--text-sub); text-align:center; font-size:12px; margin-bottom:15px;">
+                Formulir menyusun laporan peninjauan otomatis bahasa Portugis.
+            </p>
+            <div class="form-group">
+                <label>Kode Negara</label>
+                <select id="countryCode">
+                    <option value="+62">Indonesia (+62)</option>
+                    <option value="+1">United States (+1)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp</label>
+                <input type="text" id="phoneNumber" placeholder="81234567890">
+            </div>
+            <div class="form-group">
+                <label>Alasan Banding</label>
+                <select id="appealReason">
+                    <option value="false_positive">Falso Positivo - Bloqueio Injusto</option>
+                    <option value="important_use">Uso Crucial - Comunicação Necessária</option>
+                </select>
+            </div>
+            <button class="btn-action btn-wa" onclick="sendAppeal()">Kirim Banding via Gmail</button>
+        </div>
+
+        <div id="ban-tab" class="tab-content">
+            <h1 style="color: var(--vip-gold);">Report Verification (VIP)</h1>
+            
+            <div id="vip-auth-container">
+                <div class="form-group">
+                    <label>Masukkan PIN/Password VIP</label>
+                    <input type="password" id="vipPasswordInput" placeholder="Masukkan PIN Akses VIP">
+                </div>
+                <button class="btn-action btn-vip" onclick="verifyVipAccess()">Buka Fitur VIP</button>
+            </div>
+
+            <div id="vip-content" style="display: none;">
+                <div class="form-group">
+                    <label>Target Nomor WhatsApp</label>
+                    <input type="text" id="targetNumber" placeholder="Contoh: 62812xxxx">
+                </div>
+                <div class="form-group">
+                    <label>Kategori Masalah / Pelaporan Kode</label>
+                    <select id="reportCategory">
+                        <option value="abuse">Pelaporan Pelanggaran Ketentuan Layanan (Spam/Abuse)</option>
+                        <option value="safety">Pelaporan Masalah Integritas Komunitas Terkait</option>
+                    </select>
+                </div>
+                <button class="btn-action btn-vip" onclick="executeVipReport()">Kirim Laporan Resmi via Mail</button>
+            </div>
+        </div>
+
+        <div id="owner-tab" class="tab-content">
+            <h1 style="color: #00ff00;">Owner Control Center</h1>
+            
+            <div id="owner-auth-container">
+                <div class="form-group">
+                    <label>Owner Security Key</label>
+                    <input type="password" id="ownerPasswordInput" placeholder="Masukkan Password Owner">
+                </div>
+                <button class="btn-action btn-owner" onclick="verifyOwnerAccess()">Masuk Manajemen Owner</button>
+            </div>
+
+            <div id="owner-content" style="display: none;">
+                <div style="border: 1px solid #333; padding: 10px; border-radius:6px; margin-bottom:15px;">
+                    <h3 style="font-size:14px; margin-bottom:10px; color: #00ff00;">Konfigurasi Kredensial</h3>
+                    <div class="form-group">
+                        <label>Ubah PIN/Password VIP Baru</label>
+                        <input type="text" id="newVipPin" placeholder="Masukkan PIN VIP baru">
+                    </div>
+                    <button class="btn-action btn-owner" style="padding:8px;" onclick="updateVipPin()">Simpan PIN Baru</button>
+                </div>
+
+                <div style="border: 1px solid #333; padding: 10px; border-radius:6px;">
+                    <h3 style="font-size:14px; margin-bottom:10px; color: #00ff00;">Manajemen Reseller</h3>
+                    <div class="form-group">
+                        <label>Nama Reseller Baru</label>
+                        <input type="text" id="resellerName" placeholder="Nama lengkap reseller">
+                    </div>
+                    <button class="btn-action btn-owner" style="padding:8px;" onclick="addReseller()">Tambah Reseller</button>
+                    
+                    <div class="data-list" id="resellerList">
+                        <div class="data-item"><span>Default_Reseller01</span><span style="color:#00ff00">Active</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            BY YANZ HUB | PROFESSIONAL TERMINAL SYSTEM
+        </div>
+    </div>
+
+    <script>
+        let currentVipPin = "1234"; 
+        let masterOwnerKey = "yanowner321"; 
+
+        function validateLogin(event) {
+            event.preventDefault();
+            const userIn = document.getElementById('username').value;
+            const passIn = document.getElementById('password').value;
+            const statusPanel = document.getElementById('status-panel');
+            
+            if (userIn === "yanz" && passIn === "yanz") {
+                statusPanel.className = "success";
+                statusPanel.innerText = "[ACCESS GRANTED] LOADING PROTOCOL...";
+                setTimeout(() => {
+                    document.getElementById('login-page').style.display = 'none';
+                    document.getElementById('main-container').style.display = 'block';
+                    document.body.style.backgroundImage = "none";
+                    document.body.style.backgroundColor = "#0c1317";
+                }, 1000);
+            } else {
+                statusPanel.className = "error";
+                statusPanel.innerText = "[ACCESS DENIED] INVALID CREDENTIALS";
+            }
+        }
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function verifyVipAccess() {
+            const input = document.getElementById('vipPasswordInput').value;
+            if (input === currentVipPin) {
+                document.getElementById('vip-auth-container').style.display = 'none';
+                document.getElementById('vip-content').style.display = 'block';
+            } else {
+                alert("PIN VIP Salah! Hubungi Pemilik atau Reseller Resmi.");
+            }
+        }
+
+        function executeVipReport() {
+            const target = document.getElementById('targetNumber').value.trim();
+            const category = document.getElementById('reportCategory').value;
+            if(!target) { alert("Masukkan nomor target terlebih dahulu."); return; }
+
+            let subject = `Relatório de Monitoramento e Integridade de Conta - Terminal: ${target}`;
+            let body = `Prezada Equipe de Segurança,\n\nSolicitamos uma análise de conformidade operacional nos registros associados à linha telefônica ${target} devido a indícios de desvio das diretrizes estabelecidas na plataforma.\n\nPedimos averiguação padrão do sistema.`;
+            
+            window.location.href = `mailto:support@whatsapp.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function verifyOwnerAccess() {
+            const input = document.getElementById('ownerPasswordInput').value;
+            if (input === masterOwnerKey) {
+                document.getElementById('owner-auth-container').style.display = 'none';
+                document.getElementById('owner-content').style.display = 'block';
+            } else {
+                alert("Akses Ditolak! Kunci keamanan pemilik salah.");
+            }
+        }
+
+        function updateVipPin() {
+            const newPin = document.getElementById('newVipPin').value.trim();
+            if (newPin) {
+                currentVipPin = newPin;
+                alert(`PIN Akses VIP berhasil diubah menjadi: ${newPin}`);
+                document.getElementById('newVipPin').value = "";
+            } else {
+                alert("PIN tidak boleh kosong!");
+            }
+        }
+
+        function addReseller() {
+            const name = document.getElementById('resellerName').value.trim();
+            if (name) {
+                const list = document.getElementById('resellerList');
+                const item = document.createElement('div');
+                item.className = 'data-item';
+                item.innerHTML = `<span>${name}</span><span style="color:#00ff00">Active</span>`;
+                list.appendChild(item);
+                document.getElementById('resellerName').value = "";
+                alert(`Reseller "${name}" Berhasil Ditambahkan ke Database.`);
+            } else {
+                alert("Masukkan nama reseller!");
+            }
+        }
+
+        function sendAppeal() {
+            const countryCode = document.getElementById('countryCode').value;
+            const rawNumber = document.getElementById('phoneNumber').value.trim();
+            const reasonType = document.getElementById('appealReason').value;
+
+            if (!rawNumber) { alert("Harap masukkan nomor WhatsApp Anda!"); return; }
+            const cleanNumber = rawNumber.replace(/\D/g, '');
+            const fullPhoneNumber = countryCode + cleanNumber;
+
+            let subject = `Solicitação Urgente de Revisão de Bloqueio - Conta: ${fullPhoneNumber}`;
+            let messageBody = "Prezada Equipe de Suporte do WhatsApp,\n\nVenho por meio deste documento formal solicitar uma auditoria minuciosa e a imediata reativação da minha conta de comunicação, associada diretamente ao número de telefone especificado: " + fullPhoneNumber + ".\n\nRecentemente, fui surpreendido pela notificação de que minha conta havia sido suspensa por supostas violações dos Termos de Serviço da plataforma. Gostaria de declarar, com total clareza dan responsabilidade, que as ferramentas fornecidas pelo aplicativo são utilizadas exclusivamente para fins legítimos, éticos e pessoais.";
+
+            window.location.href = `mailto:support@whatsapp.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageBody)}`;
+        }
+    </script>
+</body>
+</html>
